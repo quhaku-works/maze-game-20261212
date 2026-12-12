@@ -32,17 +32,16 @@ export function drawMinimap(ctx, run, x, y, width, height) {
   ctx.fillStyle = '#0c151c';
   ctx.fillRect(x, y, width, height);
   for (const cell of revealed.keys()) {
-    if (!revealed[cell]) continue;
     const col = cell % maze.cols, row = Math.floor(cell / maze.cols);
     const cellX = Math.round(left + col * cellSize);
     const cellY = Math.round(top + row * cellSize);
     const endX = Math.round(left + (col + 1) * cellSize);
     const endY = Math.round(top + (row + 1) * cellSize);
     const cellWidth = endX - cellX, cellHeight = endY - cellY;
-    ctx.fillStyle = '#8baeb5';
+    ctx.fillStyle = revealed[cell] ? '#8baeb5' : '#22333f';
     ctx.fillRect(cellX, cellY, cellWidth, cellHeight);
     const walls = maze.walls[cell];
-    ctx.fillStyle = '#526f79';
+    ctx.fillStyle = revealed[cell] ? '#526f79' : '#0c151c';
     // Inset each edge so a wall never paints into an unrevealed neighbor.
     if (walls & 1) ctx.fillRect(cellX, cellY, cellWidth, 1);
     if (walls & 2) ctx.fillRect(endX - 1, cellY, 1, cellHeight);
