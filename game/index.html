@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <title>LANTERNFALL</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #101a20; }
+    body { display: grid; place-items: center; min-height: 100dvh; }
+    canvas {
+      display: block;
+      width: min(100vw, 160dvh);
+      height: auto;
+      touch-action: manipulation;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="1280" height="800" tabindex="0"
+    aria-label="Lanternfall maze game. Use WASD or the arrow keys to move.">Lanternfall requires canvas.</canvas>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
