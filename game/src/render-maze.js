@@ -3,7 +3,7 @@ import { isSlipperyCell } from './biomes.js';
 
 const WARM = '#ffd086';
 const AQUA = '#a5fffa';
-const FOG_WALL = { ember: '#586b7c', crystal: '#5f7587', abyss: '#435369' };
+const FOG_WALL = { ember: '#3e4f5d', crystal: '#435665', abyss: '#2f3d4f' };
 
 export function boardLayout(maze) {
   const size = Math.min(928 / maze.cols, 672 / maze.rows);
@@ -21,7 +21,7 @@ export function cellCenter(maze, board, cell) {
 export function drawMaze(ctx, run, board) {
   const { maze, level, revealed, visible } = run;
   const { palette } = level.biome;
-  const fogFloor = level.biome.prop === 'abyss' ? '#1e2a3d' : '#26394a';
+  const fogFloor = level.biome.prop === 'abyss' ? '#141f2c' : '#16222e';
   const size = board.size;
   ctx.fillStyle = '#0a1219';
   ctx.fillRect(18, 64, 952, 688);
@@ -122,7 +122,7 @@ function drawStoneWall(ctx, x, y, size, horizontal, lit, memory, biome) {
     ctx.fillStyle = '#263a45';
     ctx.fillRect(size * 0.64, -3, 1, 4);
   } else {
-    ctx.fillStyle = FOG_WALL[biome.prop] || '#637d8f';
+    ctx.fillStyle = FOG_WALL[biome.prop] || '#465c6b';
     ctx.fillRect(-1, -2, size + 2, 3);
   }
   ctx.restore();

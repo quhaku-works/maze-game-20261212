@@ -38,7 +38,7 @@ export function drawMinimap(ctx, run, x, y, width, height) {
     const endX = Math.round(left + (col + 1) * cellSize);
     const endY = Math.round(top + (row + 1) * cellSize);
     const cellWidth = endX - cellX, cellHeight = endY - cellY;
-    ctx.fillStyle = revealed[cell] ? '#8baeb5' : '#22333f';
+    ctx.fillStyle = revealed[cell] ? '#8baeb5' : '#16242f';
     ctx.fillRect(cellX, cellY, cellWidth, cellHeight);
     const walls = maze.walls[cell];
     ctx.fillStyle = revealed[cell] ? '#526f79' : '#0c151c';
